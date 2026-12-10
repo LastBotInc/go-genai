@@ -533,6 +533,12 @@ func liveConnectConfigToMldev(fromObject map[string]any, parentObject map[string
 		InternalSetValueByPath(parentObject, []string{"setup", "generationConfig", "translationConfig"}, fromTranslationConfig)
 	}
 
+	// LASTBOT PATCH (LAS-6055): map historyConfig onto setup.historyConfig.
+	fromHistoryConfig := InternalGetValueByPath(fromObject, []string{"historyConfig"})
+	if fromHistoryConfig != nil {
+		InternalSetValueByPath(parentObject, []string{"setup", "historyConfig"}, fromHistoryConfig)
+	}
+
 	return toObject, nil
 }
 
@@ -682,6 +688,12 @@ func liveConnectConfigToVertex(fromObject map[string]any, parentObject map[strin
 	fromTranslationConfig := InternalGetValueByPath(fromObject, []string{"translationConfig"})
 	if fromTranslationConfig != nil {
 		InternalSetValueByPath(parentObject, []string{"setup", "generationConfig", "translationConfig"}, fromTranslationConfig)
+	}
+
+	// LASTBOT PATCH (LAS-6055): map historyConfig onto setup.historyConfig.
+	fromHistoryConfig := InternalGetValueByPath(fromObject, []string{"historyConfig"})
+	if fromHistoryConfig != nil {
+		InternalSetValueByPath(parentObject, []string{"setup", "historyConfig"}, fromHistoryConfig)
 	}
 
 	return toObject, nil

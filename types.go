@@ -8516,6 +8516,10 @@ type LiveConnectConfig struct {
 	SafetySettings []*SafetySetting `json:"safetySettings,omitempty"`
 	// Optional. Config for translation.
 	TranslationConfig *TranslationConfig `json:"translationConfig,omitempty"`
+	// Optional. Configures how the session accepts initial history.
+	// LASTBOT PATCH (LAS-6055): upstream exposes HistoryConfig only on
+	// LiveClientSetup, so Live.Connect dropped it from the setup frame.
+	HistoryConfig *HistoryConfig `json:"historyConfig,omitempty"`
 }
 
 // Parameters for sending client content to the live API.
