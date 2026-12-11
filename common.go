@@ -153,7 +153,7 @@ func setValueByPath(data map[string]any, keys []string, value any) {
 				data[finalKey] = existingMap // Assign the updated map back
 			}
 		} else {
-			log.Println("Error. Cannot set value for an existing key. Key: ", finalKey, "; Existing value: ", existingValue, "; New value: ", value)
+			log.Println("Error. Cannot set value for an existing key. Key: ", finalKey)
 		}
 	} else {
 		if finalKey == "_self" && reflect.TypeOf(value).Kind() == reflect.Map {
